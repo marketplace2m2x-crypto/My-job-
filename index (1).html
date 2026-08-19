@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>সাইডবার মেন্যু</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <button id="menu-toggle" class="menu-btn" aria-label="Toggle Sidebar"><i class="fas fa-bars"></i></button>
+        <div class="logo">
+            <img src="https://png.pngtree.com/png-clipart/20250103/original/pngtree-eagle-logo-vector-png-image_19077746.png" alt="Logo">
+        </div>
+
+        <div class="verify-badge unverified" id="header-verify-btn" onclick="openVerifyModal()">
+            <i class="fas fa-circle-xmark"></i> Unverified
+        </div>
+
+        <div class="header-icons">
+            <i class="fas fa-envelope" title="Email"></i>
+            <div class="settings-wrapper">
+                <i class="fas fa-cog" id="settings-toggle" title="Settings"></i>
+                <div class="settings-dropdown" id="settings-dropdown">
+                    <a href="#" data-page="update-profile"><i class="fas fa-user-circle"></i> Update Profile</a>
+                    <a href="#" data-page="logout"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== OVERLAY ===== -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <nav id="sidebar" class="sidebar">
+        <ul>
+            <li class="section-title">Home Section</li>
+            <li><a href="#" data-page="home"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="#" data-page="mobile-recharge"><i class="fas fa-globe"></i> Mobile Recharge</a></li>
+            <li><a href="#" data-page="social-media"><i class="fas fa-star"></i> Social Media Service</a></li>
+            <li><a href="#" data-page="special-gifts"><i class="fas fa-gift"></i> Special Gifts<span class="tag-green">Code</span></a></li>
+            <li><a href="#" data-page="refund-policy"><i class="fas fa-undo"></i>Create Job Post</a></li>
+
+            <li class="section-title">Shell Section</li>
+            <li><a href="#" data-page="sell-gmail"><i class="fab fa-google"></i> Sell Gmail Accounts</a></li>
+            <li><a href="#" data-page="sell-instagram"><i class="fab fa-instagram"></i> Sell Instagram Accounts</a></li>
+            <li><a href="#" data-page="sell-facebook"><i class="fab fa-facebook"></i> Sell Facebook Accounts</a></li>
+            <li><a href="#" data-page="sell-whatsapp"><i class="fab fa-whatsapp"></i> Sell Whatsapp Accounts</a></li>
+            <li><a href="#" data-page="sell-telegram"><i class="fab fa-telegram"></i> Sell Telegram Accounts</a></li>
+
+            <li class="section-title">Job Section</li>
+            <li><a href="#" data-page="video-editing"><i class="fas fa-video"></i> Video Editing</a></li>
+            <li><a href="#" data-page="digital-marketing"><i class="fas fa-chart-line"></i> Digital Marketing</a></li>
+            <li><a href="#" data-page="content-writing"><i class="fas fa-pen-alt"></i> Content Writing</a></li>
+            <li><a href="#" data-page="graphic-design"><i class="fas fa-palette"></i> Graphic Design</a></li>
+            <li><a href="#" data-page="data-entry"><i class="fas fa-database"></i> Data Entry</a></li>
+            <li><a href="#" data-page="task-jobs"><i class="fas fa-check-circle"></i> My Jobs</a></li>
+            <li><a href="#" data-page="general-job"><i class="fas fa-user"></i> General Account Job</a></li>
+            <li><a href="#" data-page="pro-job"><i class="fas fa-user-tie"></i> Pro Account Job</a></li>
+            <li><a href="#" data-page="prime-job"><i class="fas fa-crown"></i> Prime Account Job</a></li>
+            <li><a href="#" data-page="free-earn"><i class="fas fa-money-bill-alt"></i> Free-Earn <span class="tag-red">Coming..</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="wrapper">
+                <div class="slider-container">
+                    <div class="slider-box">
+                        <div class="slides" id="slider">
+                            <div class="slide"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaAXvIU-ZItzMx3MECnPznB1ZviI1WKkhEyE4WB-X4DpYh5Uih-y-XZxc&s=10" alt="Slide 1"></div>
+                            <div class="slide"><img src="https://png.pngtree.com/thumb_back/fh260/background/20251229/pngtree-money-tree-on-stack-coins-for-investment-with-bags-image_20910049.webp" alt="Slide 2"></div>
+                            <div class="slide"><img src="https://png.pngtree.com/thumb_back/fh260/background/20250225/pngtree-minimalist-money-tree-illustration-symbolizing-financial-growth-image_16959293.jpg" alt="Slide 3"></div>
+                        </div>
+                        <div class="dots" id="dotContainer"></div>
+                    </div>
+                </div>
+
+                <div class="notice">
+                    <b>গুরুত্বপূর্ণ নোটিশ:</b>
+                    <marquee>কেও উই একই ফোনে একাধিক অ্যাকাউন্ট খুলবেন না সে ক্ষেত্রে সবগুলো অ্যাকাউন্ট সাসপেন্ড হয়ে যাবে!</marquee>
+                </div>
+
+                <div class="control-panel">
+                    <div class="top-section-box">
+                        <div class="nav-container">
+                            <div class="fixed-icon">
+                                <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+                            </div>
+                            <div class="scroll-items">
+                                <div class="cat-btn active" onclick="updateCat(this,'Logins')"><i class="fa-solid fa-right-to-bracket"></i> Logins</div>
+                                <div class="cat-btn" onclick="updateCat(this,'Jobs')"><i class="fa-solid fa-briefcase"></i> Jobs</div>
+                                <div class="cat-btn" onclick="updateCat(this,'Income')"><i class="fa-solid fa-wallet"></i> Income</div>
+                                <div class="cat-btn" onclick="updateCat(this,'Add Money')"><i class="fa-solid fa-circle-plus"></i> Add Money</div>
+                                <div class="cat-btn" onclick="updateCat(this,'Withdrawal')"><i class="fas fa-arrow-alt-circle-up"></i> Withdrawal</div>
+                                <div class="cat-btn" onclick="updateCat(this,'Balance')"><i class="fa-solid fa-coins"></i> Balance</div>
+                                <div class="cat-btn" onclick="updateCat(this,'Referrers')"><i class="fa-solid fa-users"></i> Referrers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom-section-box">
+                        <div class="bottom-row">
+                            <div class="time-btn active" onclick="updateTime(this,'Day')">Day</div>
+                            <div class="time-btn" onclick="updateTime(this,'Week')">Week</div>
+                            <div class="time-btn" onclick="updateTime(this,'Month')">Month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="display-card">
+                    <h2 id="mainTitle">Logins</h2>
+                    <div class="date-box">
+                        <span class="date-info" id="mainDate">2026-02-18 - 2026-02-18</span>
+                    </div>
+                    <div class="wave-box">
+                        <svg class="wave-svg" viewBox="0 0 120 28" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#FF8C00;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <path class="wave-path" d="M0 15 Q 15 5 30 15 T 60 15 T 90 15 T 120 15 V 30 H 0 Z" fill="url(#goldGradient)" opacity="0.2"/>
+                            <path class="wave-line" d="M0 15 Q 15 5 30 15 T 60 15 T 90 15 T 120 15" fill="none" stroke="url(#goldGradient)" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <p class="trend">Trend overview</p>
+                    <div id="valDisplay"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE RECHARGE -->
+        <div id="mobile-recharge" class="page">
+            <h2><i class="fas fa-globe"></i> Mobile Recharge</h2>
+            <div class="card-container">
+                <div class="form-card">
+                    <div class="form-group">
+                        <label>Operator</label>
+                        <select class="styled-select">
+                            <option>Grameenphone</option>
+                            <option>Banglalink</option>
+                            <option>Robi</option>
+                            <option>Airtel</option>
+                            <option>Teletalk</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" placeholder="Enter Your Number">
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" placeholder="Enter Amount">
+                    </div>
+                    <button class="btn-sell">Confirm Recharge</button>
+                </div>
+                <button class="btn-history">Recharge History</button>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ===== SOCIAL MEDIA SERVICE (NEW) ===== -->
+        <!-- ============================================================ -->
+        <div id="social-media" class="page">
+
+            <!-- Service Slider -->
+            <div id="service-slider-container" class="slider-container">
+                <div class="slider-wrapper">
+                    <div class="slide">
+                        <img src="https://img.sanishtech.com/u/3cde25ca28eff16486fea6dc428359ef.jpg" alt="How to Topup 1">
+                    </div>
+                    <div class="slide">
+                        <img src="https://img.sanishtech.com/u/3cde25ca28eff16486fea6dc428359ef.jpg" style="filter: hue-rotate(45deg);" alt="How to Topup 2">
+                    </div>
+                    <div class="slide">
+                        <img src="https://img.sanishtech.com/u/3cde25ca28eff16486fea6dc428359ef.jpg" style="filter: hue-rotate(90deg);" alt="How to Topup 3">
+                    </div>
+                </div>
+                <div class="slider-dots">
+                    <span class="active"></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <h2 class="section-title">Free Fire Purchase</h2>
+            <div class="service-grid">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://cdn.phototourl.com/member/2026-07-23-c4467f8f-c89b-4099-9ac8-a2ee3c2d6614.jpg" alt="ID Code TopUp">
+                    </div>
+                    <div class="card-title">ID Code TopUp</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://cdn.phototourl.com/member/2026-07-23-57b14707-ddd9-4d1a-8f07-464605b6aeff.jpg" alt="Weekly/Monthly">
+                    </div>
+                    <div class="card-title">Weekly/Monthly</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://cdn.phototourl.com/member/2026-07-23-d67240fd-9a15-4212-9972-2480339a8670.jpg" alt="Lavel Up Pass BD">
+                    </div>
+                    <div class="card-title">Lavel Up Pass<br>BD</div>
+                </div>
+            </div>
+
+            <div class="service-grid">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://cdn.phototourl.com/member/2026-07-23-e74b11b7-4e54-439d-95ae-0bf203ea3f9b.jpg" alt="Weekly Lite">
+                    </div>
+                    <div class="card-title">Weekly Lite</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://cdn.phototourl.com/member/2026-07-23-6d1cddf9-29e1-4ccd-b240-e9d80278b91b.jpg" alt="Free Fire Like">
+                    </div>
+                    <div class="card-title">Free Fire Like</div>
+                </div>
+                <div class="card" style="visibility: hidden; opacity: 0;"></div>
+            </div>
+
+            <h2 class="section-title">Social Media Service</h2>
+
+            <div class="service-grid">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-72166522-2822-4e1d-ab03-7f966ca5a134.jpg" alt="YT Views">
+                    </div>
+                    <div class="card-title">YouTube<br>Subscribe</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-72166522-2822-4e1d-ab03-7f966ca5a134.jpg" alt="YT Views">
+                    </div>
+                    <div class="card-title">YouTube Video<br>Views</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-72166522-2822-4e1d-ab03-7f966ca5a134.jpg" alt="YT Likes">
+                    </div>
+                    <div class="card-title">YouTube Video<br>Likes</div>
+                </div>
+            </div> 
+            
+            <div class="service-grid">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-810f200f-f053-4b25-a3bf-50f2992c8b54.png" alt="FB Page">
+                    </div>
+                    <div class="card-title">Facebook Page<br>Like/Followers</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-810f200f-f053-4b25-a3bf-50f2992c8b54.png" alt="FB React">
+                    </div>
+                    <div class="card-title">Facebook React<br>Post/Photos</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-810f200f-f053-4b25-a3bf-50f2992c8b54.png" alt="FB ID">
+                    </div>
+                    <div class="card-title">Facebook ID<br>Followers</div>
+                </div>
+            </div>
+
+            <div class="service-grid">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-fbe96af4-7365-46c0-b6e4-e1bd2b46c3c6.jpg" alt="TikTok Acc">
+                    </div>
+                    <div class="card-title">TikTok Account<br>Followers</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-fbe96af4-7365-46c0-b6e4-e1bd2b46c3c6.jpg" alt="TikTok Views">
+                    </div>
+                    <div class="card-title">TikTok Video<br>Views</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-fbe96af4-7365-46c0-b6e4-e1bd2b46c3c6.jpg" alt="TikTok Likes">
+                    </div>
+                    <div class="card-title">TikTok Video<br>Likes</div>
+                </div>
+            </div>
+
+            <div class="service-grid">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-6c66a738-4f63-4c89-8459-24ba9805900c.png" alt="YT Sub">
+                    </div>
+                    <div class="card-title">Telegram<br>Subscribe</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-6c66a738-4f63-4c89-8459-24ba9805900c.png" alt="YT Views">
+                    </div>
+                    <div class="card-title">Telegram Post<br>Views</div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <span class="ads-badge">Ads</span>
+                        <img src="https://cdn.phototourl.com/free/2026-07-23-6c66a738-4f63-4c89-8459-24ba9805900c.png" alt="YT Likes">
+                    </div>
+                    <div class="card-title">Telegram Post<br>Likes</div>
+                </div>
+            </div>
+
+            <!-- Topup Modal -->
+            <div class="topup-modal-overlay" id="topupModal">
+                <div class="topup-modal-box">
+                    <span class="close-modal-btn">&times;</span>
+                    
+                    <div class="modal-service-header" id="modalHeaderSection">
+                        <img src="" id="modalHeaderImg" alt="Service Icon">
+                        <div class="modal-header-text">
+                            <h3 id="modalHeaderTitle"></h3>
+                            <p id="modalHeaderSub">Game / Top up</p>
+                        </div>
+                    </div>
+
+                    <div class="topup-step-card">
+                        <div class="topup-step-title-row">
+                            <span class="topup-step-badge">1</span>
+                            <h4>Select Recharge</h4>
+                        </div>
+                        <div class="topup-package-grid" id="packageGridArea"></div>
+                        <div class="order-guide-container">
+                            <a href="#" class="order-guide-link">
+                                <span class="guide-icon-box">↗</span> <span class="guide-text-span">কিভাবে অর্ডার করবেন?</span> <span class="guide-arrow-span">➔</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="topup-step-card">
+                        <div class="topup-step-title-row">
+                            <span class="topup-step-badge">2</span>
+                            <h4>Account Info</h4>
+                        </div>
+                        <div class="topup-input-wrapper">
+                            <label class="topup-field-label" id="inputFieldLabel">এখানে আপনার গেমের আইডি কোড লিখুন</label>
+                            <input type="text" class="topup-text-input" id="gameIdInput" placeholder="">
+                            <button class="topup-check-btn" id="checkIdBtn">আপনার গেম আইডির নাম চেক করুন</button>
+                        </div>
+                    </div>
+
+                    <div class="topup-step-card">
+                        <div class="topup-step-title-row">
+                            <span class="topup-step-badge">3</span>
+                            <h4>Select one option</h4>
+                        </div>
+                        
+                        <div class="topup-methods-grid">
+                            <div class="method-select-card active-method" id="methodWallet">
+                                <div class="method-ribbon">✓</div>
+                                <div class="method-body-content">
+                                    <div class="method-icon-purple">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M22 10h-6a2 2 0 0 0 0 4h6"/></svg>
+                                    </div>
+                                    <div class="method-text-block">
+                                        <span class="method-brand-main">EgyTopUP</span>
+                                        <span class="method-brand-sub">ওয়ালেট পে</span>
+                                    </div>
+                                </div>
+                                <div class="method-footer-label">Wallet Pay</div>
+                            </div>
+
+                            <div class="method-select-card" id="methodInstant">
+                                <div class="method-body-content">
+                                    <div class="method-logos-flex">
+                                        <span class="bkash-mini-badge">bK</span>
+                                        <span class="nagad-mini-badge">নগদ</span>
+                                    </div>
+                                    <div class="method-instant-text">Instant Payment</div>
+                                </div>
+                                <div class="method-footer-label">Instant Pay</div>
+                            </div>
+                        </div>
+
+                        <div class="topup-billing-info">
+                            <div class="billing-info-line">
+                                <span class="info-circle-icon">ⓘ</span>
+                                <p>আপনার অ্যাকাউন্ট ব্যালেন্স <span class="currency-sign">৳</span> <span id="lblBalance">0.00</span></p>
+                                <button class="refresh-balance-btn">↻</button>
+                            </div>
+                            <div class="billing-info-line">
+                                <span class="info-circle-icon">ⓘ</span>
+                                <p>প্রোডাক্ট কিনতে আপনার প্রয়োজন <span class="currency-sign">৳</span> <span id="lblRequiredPrice">0</span> ।</p>
+                            </div>
+                            <button class="topup-submit-buy-btn">Buy Now</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- ===== END SOCIAL MEDIA SERVICE ===== -->
+
+        <!-- SPECIAL GIFTS -->
+        <div id="special-gifts" class="page">
+            <h2><i class="fas fa-gift"></i> Special Gifts Code</h2>
+            <div class="card-container">
+                <div class="form-card">
+                    <div class="gift-icon"><i class="fas fa-gift"></i></div>
+                    <div class="form-group">
+                        <label>Redeem Your Code</label>
+                        <input type="text" placeholder="Enter Gift Code">
+                    </div>
+                    <button class="btn-claim">Claim Gift</button>
+                </div>
+                <button class="btn-history">Gift History</button>
+            </div>
+        </div>
+
+        <!-- LEARN & EARNING PAGE -->
+        <div id="earning" class="page">
+            <h2><i class="fas fa-chart-line"></i> Our website projects</h2>
+            
+            <div class="slider-container learn-earn-slider-wrapper">
+                <div class="slider-box">
+                    <div class="slides" id="learnEarnSlider">
+                        <div class="slide"><img src="https://png.pngtree.com/thumb_back/fh260/background/20251229/pngtree-money-tree-on-stack-coins-for-investment-with-bags-image_20910049.webp" alt="Earn Banner 1"></div>
+                        <div class="slide"><img src="https://png.pngtree.com/thumb_back/fh260/background/20250225/pngtree-minimalist-money-tree-illustration-symbolizing-financial-growth-image_16959293.jpg" alt="Earn Banner 2"></div>
+                    </div>
+                    <div class="dots" id="learnEarnDotContainer"></div>
+                </div>
+            </div>
+
+            <div class="card-container">
+                <div class="form-card earn-box">
+                    <div class="earn-grid-container">
+                        <div class="grid-card bg-islamic"><i class="fas fa-mosque"></i><p>ইসলামিক</p></div>
+                        <div class="grid-card bg-hadith"><i class="fas fa-book-open"></i><p>হাদিস</p></div>
+                        <div class="grid-card bg-islamic-quiz"><i class="fas fa-star-and-crescent"></i><p>ইসলামিক কুইজ</p></div>
+                        <div class="grid-card bg-reselling-custom"><i class="fas fa-right-left"></i><p>রিসেলিং</p></div>
+                        <div class="grid-card drive-box"><i class="fas fa-cloud-download-alt"></i><p>ড্রাইভ অফার</p></div>
+                        <div class="grid-card bg-electricity-bill"><i class="fas fa-bold"></i><p>পে বিদ্যুৎ বিল</p></div>
+                        <div class="grid-card bg-social-media"><i class="fas fa-share-nodes"></i><p>স্যোশাল মিডিয়া</p></div>
+                        <div class="grid-card bg-tournament-premium"><i class="fas fa-trophy"></i><p>টুর্নামেন্ট</p></div>
+                        <div class="grid-card bg-red"><i class="fas fa-gift"></i><p>ওয়েলকাম অফার</p></div>
+                        <div class="grid-card bg-green"><i class="fas fa-handshake"></i><p>ভেন্ডরশীপ ইনকাম</p></div>
+                        <div class="grid-card bg-violet"><i class="fas fa-piggy-bank"></i><p>টাকা সেটিংস</p></div>
+                        <div class="grid-card bg-mini-tasks-special"><i class="fas fa-list-check"></i><p>মিনি টাস্ক</p></div>
+                        <div class="grid-card bg-premium-app"><i class="fas fa-crown"></i><p>প্রিমিয়াম এপ সেল</p></div>
+                        <div class="grid-card bg-magenta"><i class="fas fa-sync-alt"></i><p>অটো স্পিন ইনকাম</p></div>
+                        <div class="grid-card bg-lime"><i class="fas fa-medal"></i><p>র‍্যাঙ্ক অর্জন করে ইনকাম</p></div>
+                        <div class="grid-card bg-cyan"><i class="fas fa-laptop-code"></i><p>ফ্রিল্যান্সিং কোর্স</p></div>
+                        <div class="grid-card bg-all-courses"><i class="fas fa-graduation-cap"></i><p>সকল ধরনের কোর্স</p></div>
+                        <div class="grid-card bg-web-premium"><i class="fas fa-globe"></i><p>আমাদের ওয়েবসাইট সম্পর্কে জানুন</p></div>
+                        <div class="grid-card bg-life-gradient"><i class="fas fa-sun"></i><p>একটি সুন্দর জীবন তৈরি করুন</p></div>
+                        <div class="grid-card bg-omra-premium"><i class="fas fa-kaaba"></i><p>ফ্রি ওমরা</p></div>
+                    </div>
+                </div>
+                <button class="btn-history">Earning History</button>
+            </div>
+        </div>
+
+        <!-- TEAM (Referral) -->
+        <div id="team" class="page">
+            <div class="nav-outer-box">
+                <div class="nav-inner-box">
+                    <div class="lead-icon-box"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="options-scroll-container">
+                        <div class="opt-btn active"><i class="fa-solid fa-users-viewfinder"></i> Referral Program</div>
+                        <div class="opt-btn"><i class="fa-solid fa-briefcase"></i> Team Salary</div>
+                        <div class="opt-btn"><i class="fa-solid fa-handshake"></i> Partner Program</div>
+                        <div class="opt-btn"><i class="fa-solid fa-trophy"></i> Leaderboard</div>
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="title"><span>📢</span> Referral Commission System..!</div>
+                <div class="card">
+                    <p>Earn commissions as you refer members to our website! You will receive a commission every time referred members are verified. The commission structure is as follows.</p>
+                    <div class="level">
+                        <div class="star-container"><div class="star gold">✨</div></div>
+                        <div class="level-content"><b>1st Level:</b> Earn <span class="amount">25</span> <span class="taka">Taka</span> for each verified referral.</div>
+                    </div>
+                    <div class="level">
+                        <div class="star-container"><div class="star gold">★</div></div>
+                        <div class="level-content"><b>2nd Level:</b> Earn <span class="amount">10</span> <span class="taka">Taka</span> for each verified referral.</div>
+                    </div>
+                    <div class="level">
+                        <div class="star-container"><div class="star gold">☆</div></div>
+                        <div class="level-content"><b>3rd Level:</b> Earn <span class="amount">5</span> <span class="taka">Taka</span> for each verified referral.</div>
+                    </div>
+                    <div class="footer"><span>🚀</span> Start referring today and increase your earnings as your network grows</div>
+                </div>
+            </div>
+            <div class="link-section">
+                <div class="link-title"><span>🔗</span> Your Referral Link</div>
+                <div class="link-box" id="refLink">https://Ꭼʟɪᴛ𝒆Ꮐʜᴏ𝚁.com/user/register?referBy=6898</div>
+                <div class="btn-row">
+                    <button class="btn copy" onclick="copyLink()">Copy Link</button>
+                    <button class="btn view">View Referrals</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="profile" class="page">
+            <div class="main-wrapper">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="avatar" alt="User">
+                    </div>
+                    <div class="user-info">
+                        <p class="user-name">Name : Sadikul Islam</p>
+                        <p class="user-gmail">Gmail : sadikulislam2m2@gmail.com</p>
+                    </div>
+                </div>
+                <div class="menu-list-card">
+                    <div class="menu-item" onclick="openWallet('actions')"><i class="fas fa-wallet" style="color: #f1c40f;"></i><span style="color: #b8860b;">My Wallet</span></div>
+                    <div class="menu-item" onclick="openWallet('balance')"><i class="fas fa-coins" style="color: #2ecc71;"></i><span>My Balance</span></div>
+                    <div class="menu-item"><i class="fas fa-exchange-alt" style="color: #3498db;"></i><span>Transfer Balance</span></div>
+                    <div class="menu-item"><i class="fas fa-trophy" style="color: #f1c40f;"></i><span>Leaderboard</span></div>
+                    <div class="menu-item"><i class="fas fa-headset" style="color: #2ecc71;"></i><span>Support</span></div>
+                    <div class="menu-item"><i class="fas fa-question-circle" style="color: #e91e63;"></i><span>Helpline</span></div>
+                </div>
+                <button class="logout-btn" onclick="changePage('logout')"><i class="fas fa-sign-out-alt"></i> Log Out</button>
+            </div>
+
+            <div id="walletPage" class="wallet-page">
+                <div class="wallet-header">
+                    <div onclick="closeWallet()" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Profile</div>
+                </div>
+                <div id="actionSection" class="section-container">
+                    <div class="button-row">
+                        <button class="btn-add"><i class="fas fa-plus-circle"></i> Add Money</button>
+                        <button onclick="openWithdraw()" class="btn-withdraw"><i class="fas fa-arrow-alt-circle-up"></i> Withdraw</button>
+                    </div>
+                    <button class="btn-history"><i class="fas fa-history"></i> Payment History</button>
+                </div>
+                <div id="balanceSection" class="section-container">
+                    <div class="balance-container">
+                        <h3 class="container-title"><i class="fas fa-wallet" style="color: #f1c40f;"></i> Main Balance</h3>
+                        <div class="grid-2">
+                            <div class="box"><p>TOTAL JOB EARN</p><h4>TK 0</h4></div>
+                            <div class="box"><p>TOTAL INVITE WALLET</p><h4>TK 0</h4></div>
+                            <div class="box"><p>TOTAL ADD MONEY</p><h4>TK 0</h4></div>
+                            <div class="box"><p>TOTAL WITHDRAW</p><h4>TK 0</h4></div>
+                        </div>
+                    </div>
+                    <div class="balance-container">
+                        <h3 class="container-title"><i class="fas fa-coins" style="color: #2ecc71;"></i> Earnings Summary</h3>
+                        <div class="grid-3">
+                            <div class="box"><p>Free Earn</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Task Job</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Google Job</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Micro Job</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Gmail Shell</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Instagram Shell</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Facebook Shell</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Whatsapp Shell</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Telegram Shell</p><h4>TK 0</h4></div>
+                            <div class="box"><p>General Job</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Pro Job</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Prime Job</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Gift Code</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Coming Job</p><h4>TK 0</h4></div>
+                            <div class="box"><p>Team Salary</p><h4>TK 0</h4></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="withdrawModal" class="modal">
+                <div class="modal-content">
+                    <h3>Withdraw Funds</h3>
+                    <div class="notice-box"><i class="fas fa-bullhorn"></i> Minimum withdraw 250 Taka.</div>
+                    <div class="method-list">
+                        <div class="method-card" onclick="selectMethod(this, 'Bkash')">
+                            <img src="https://www.logo.wine/a/logo/BKash/BKash-Icon-Logo.wine.svg" alt="bkash">
+                            <span>Bkash</span>
+                        </div>
+                        <div class="method-card" onclick="selectMethod(this, 'Nagad')">
+                            <img src="https://www.logo.wine/a/logo/Nagad/Nagad-Vertical-Logo.wine.svg" alt="nagad">
+                            <span>Nagad</span>
+                        </div>
+                        <div class="method-card" onclick="selectMethod(this, 'Binance')">
+                            <img src="https://www.logo.wine/a/logo/Binance/Binance-Icon-Logo.wine.svg" alt="binance">
+                            <span>Binance</span>
+                        </div>
+                    </div>
+                    <label>Select Wallet</label>
+                    <select class="input-field" id="walletType">
+                        <option value="">--Select Wallet--</option>
+                        <option value="Job">Job Section</option>
+                        <option value="Shell">Shell Section</option>
+                        <option value="My Team">Referral Section</option>
+                    </select>
+                    <label>Amount</label>
+                    <input type="number" class="input-field" placeholder="Enter Your Amount">
+                    <label>Wallet Number / UiD</label>
+                    <input type="text" class="input-field" placeholder="Enter Your Number">
+                    <button class="confirm-btn">Confirm Withdraw</button>
+                    <button class="close-btn" onclick="closeWithdraw()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SELL ACCOUNTS -->
+        <div id="sell-gmail" class="page">
+            <h2><i class="fab fa-google"></i> Sell Gmail Accounts</h2>   
+            <div class="card-container">
+                <div class="info-notice-box">
+                    <p>.......... GMAIL ACCOUNT ..........
+                        Please enter a valid Gmail account. Incorrect or fake information may result in payment cancellation.
+                        .......... THANK YOU ..........</p>
+                    <div class="price-row"><span class="price-label">Today price :</span><span class="price-val"> 20 Taka</span></div>
+                </div>
+                <div class="form-card">
+                    <div class="form-group"><label>Gmail Address</label><input type="email" placeholder="Enter Gmail Address"></div>
+                    <div class="form-group"><label>Password</label><input type="password" placeholder="Enter Password"></div>
+                    <button class="btn-sell">Sell Gmail Account</button>
+                </div>
+                <button class="btn-history">Sell History</button>
+            </div>
+        </div>
+        <div id="sell-instagram" class="page">
+            <h2><i class="fab fa-instagram"></i> Sell Instagram Accounts</h2>
+            <div class="card-container">
+                <div class="info-notice-box">
+                    <p>.......... INSTAGRAM ACCOUNT ..........
+                        Please enter a valid Instagram account. Incorrect or fake information may result in payment cancellation.
+                        .......... THANK YOU ..........</p>
+                    <div class="price-row"><span class="price-label">Today price :</span><span class="price-val"> 20 Taka</span></div>
+                </div>
+                <div class="form-card">
+                    <div class="form-group"><label>Instagram Username</label><input type="text" placeholder="Enter Username"></div>
+                    <div class="form-group"><label>Password</label><input type="password" placeholder="Enter Password"></div>
+                    <button class="btn-sell">Sell Instagram Account</button>
+                </div>
+                <button class="btn-history">Sell History</button>
+            </div>
+        </div>
+        <div id="sell-facebook" class="page">
+            <h2><i class="fab fa-facebook"></i> Sell Facebook Accounts</h2>
+            <div class="card-container">
+                <div class="info-notice-box">
+                    <p>.......... FACEBOOK ACCOUNT ..........
+                        Please enter a valid Facebook account. Incorrect or fake information may result in payment cancellation.
+                        .......... THANK YOU ..........</p>
+                    <div class="price-row"><span class="price-label">Today price :</span><span class="price-val"> 20 Taka</span></div>
+                </div>
+                <div class="form-card">
+                    <div class="form-group"><label>Facebook Email</label><input type="email" placeholder="Enter Facebook Email"></div>
+                    <div class="form-group"><label>Facebook Password</label><input type="password" placeholder="Enter Facebook Password"></div>
+                    <button class="btn-sell">Sell Account</button>
+                </div>
+                <button class="btn-history">Sell History</button>
+            </div>
+        </div>
+        <div id="sell-whatsapp" class="page">
+            <h2><i class="fab fa-whatsapp"></i> Sell Whatsapp Accounts</h2>
+            <div class="card-container">
+                <div class="info-notice-box">
+                    <p>.......... WHATSAPP ACCOUNT ..........
+                        Please enter a valid WhatsApp account. Incorrect or fake information may result in payment cancellation.
+                        .......... THANK YOU ..........</p>
+                    <div class="price-row"><span class="price-label">Today price :</span><span class="price-val"> 20 Taka</span></div>
+                </div>
+                <div class="form-card">
+                    <div class="form-group"><label>Phone Number</label><input type="text" id="whatsapp-number" placeholder="Enter Phone Number"></div>
+                    <div class="form-group" id="whatsapp-code-group" style="display:none;"><label>Verification Code</label><input type="text" placeholder="Enter Code"></div>
+                    <button class="btn-sell" id="whatsapp-verify-btn">Send Verification</button>
+                </div>
+                <button class="btn-history">Sell History</button>
+            </div>
+        </div>
+        <div id="sell-telegram" class="page">
+            <h2><i class="fab fa-telegram"></i> Sell Telegram Accounts</h2>
+            <div class="card-container">
+                <div class="info-notice-box">
+                    <p>.......... TELEGRAM ACCOUNT ..........
+                        Please enter a valid Telegram account. Incorrect or fake information may result in payment cancellation.
+                        .......... THANK YOU ..........</p>
+                    <div class="price-row"><span class="price-label">Today price :</span><span class="price-val"> 20 Taka</span></div>
+                </div>
+                <div class="form-card">
+                    <div class="form-group"><label>Phone Number</label><input type="text" id="telegram-number" placeholder="Enter Phone Number"></div>
+                    <div class="form-group" id="telegram-code-group" style="display:none;"><label>Verification Code</label><input type="text" placeholder="Enter Code"></div>
+                    <button class="btn-sell" id="telegram-verify-btn">Send Verification</button>
+                </div>
+                <button class="btn-history">Sell History</button>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ===== CREATE JOB POST (পূর্বে Refund Policy) ===== -->
+        <!-- ============================================================ -->
+        <div id="refund-policy" class="page create-job-wrapper">
+            <div class="job-post-container">
+                <div class="form-group">
+                    <label>Work Title</label>
+                    <input type="text" id="jobTitle" placeholder="Enter your work title">
+                </div>
+
+                <div class="form-group">
+                    <label>Work Link</label>
+                    <input type="text" id="jobLink" placeholder="Enter your work link">
+                </div>
+
+                <div class="row-group">
+                    <div class="form-group">
+                        <label>Work Limit</label>
+                        <input type="number" id="workLimit" placeholder="Enter work Limit">
+                    </div>
+                    <div class="form-group">
+                        <label>Per Work Cost</label>
+                        <input type="number" id="workCost" placeholder="Enter work Cost">
+                    </div>
+                </div>
+
+                <div class="charge-box">
+                    <span class="charge-text">You will be charged</span>
+                    <span class="charge-amount" id="totalCharge">00.00 ৳</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Image</label>
+                    <input type="file" id="mainFileInput" accept="image/*" style="display: none;">
+                    <div class="image-uploader" onclick="document.getElementById('mainFileInput').click()">
+                        <div id="mainUploadPlaceholder" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                            <i class="fa-regular fa-image" style="font-size: 26px; color: #888;"></i>
+                            <span style="font-size: 14px; color: #555;">Select Image</span>
+                        </div>
+                        <img id="mainImagePreview" style="display: none;" alt="Preview">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Work Description</label>
+                    <div class="editor-container">
+                        <div class="editor-toolbar">
+                            <input type="file" id="editorFileInput" accept="image/*" style="display: none;">
+                            <button type="button" onclick="document.getElementById('editorFileInput').click()"><i class="fa-regular fa-image"></i></button>
+                            <button type="button" onclick="formatDoc('bold', this)"><b>B</b></button>
+                            <button type="button" onclick="formatDoc('italic', this)"><i>I</i></button>
+                            <button type="button" onclick="formatDoc('insertUnorderedList', this)"><i class="fa-solid fa-list-ul"></i></button>
+                            <button type="button" onclick="formatDoc('insertOrderedList', this)"><i class="fa-solid fa-list-ol"></i></button>
+                            <button type="button" onclick="formatDoc('strikeThrough', this)" style="text-decoration: line-through;">S</button>
+                            <button type="button" onclick="formatDoc('underline', this)"><u>U</u></button>
+                        </div>
+                        <div class="editor-input" contenteditable="true" id="editorInput" placeholder="Enter your work description"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="payment-options">
+                        <div class="payment-method active" onclick="selectPayment(this, 'mfs')">
+                            <input type="radio" name="payment" id="mfs" checked>
+                            <div class="payment-details">
+                                <span class="payment-title">BKash / Nagad / Rocket</span>
+                            </div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment(this, 'voucher')">
+                            <input type="radio" name="payment" id="voucher">
+                            <div class="payment-details">
+                                <span class="payment-title">Voucher Balance</span>
+                                <span class="payment-subtitle">Voucher Balance: ৳0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="terms-container">
+                    <input type="checkbox" id="terms" checked>
+                    <label for="terms">I agree with <a href="#">Terms & Conditions</a></label>
+                </div>
+
+                <button class="submit-btn" onclick="submitJobPost()">
+                    <i class="fa-regular fa-circle-check"></i> Submit Job
+                </button>
+            </div>
+
+            <!-- History Overlay -->
+            <div class="history-overlay" id="historyOverlay">
+                <div class="history-content">
+                    <div class="history-header">
+                        <h3>Job History</h3>
+                        <i class="fa-solid fa-xmark" style="font-size: 20px; cursor: pointer;" onclick="toggleHistory(false)"></i>
+                    </div>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <p style="font-weight: 600;">YouTube Watch Job</p>
+                            <p style="font-size: 13px; color: #666;">Limit: 100 | Total Charged: 550.00 ৳</p>
+                        </div>
+                        <div class="history-item">
+                            <p style="font-weight: 600;">Facebook Page Like</p>
+                            <p style="font-size: 13px; color: #666;">Limit: 50 | Total Charged: 275.00 ৳</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ===== End Create Job Post ===== -->
+
+        <!-- VIDEO EDITING -->
+        <div id="video-editing" class="page">
+            <div class="new-coming-soon-card">
+                <div class="spider-path-container">
+                    <svg width="100%" height="100%" viewBox="0 0 400 400">
+                        <path class="trail-path" d="M350,300 C380,150 250,50 150,150 S50,350 80,200 S250,100 320,250" />
+                    </svg>
+                    <i class="fa-solid fa-bug moving-spider"></i>
+                </div>
+                <div class="animation-header">
+                    <i class="fa-solid fa-gear gear side-gear left"></i>
+                    <div class="circle-text-wrapper">
+                        <svg viewBox="0 0 100 100" class="rotating-svg">
+                            <path id="circlePathVideo" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text><textPath href="#circlePathVideo" class="path-text">COMING SOON • COMING SOON •</textPath></text>
+                        </svg>
+                        <i class="fa-solid fa-gear gear center-gear"></i>
+                    </div>
+                    <i class="fa-solid fa-gear gear side-gear right"></i>
+                </div>
+                <div class="content">
+                    <p class="main-msg">আমরা এই বিষয়টি নিয়ে কাজ করছি খুব শীঘ্রই আপনাদের জন্য উন্মুক্ত করা হবে।</p>
+                    <p class="sub-msg">আমাদের সাথেই থাকুন...... ❤</p>
+                </div>
+                <div class="buttons">
+                    <button class="btn back-gray" onclick="changePage('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button class="btn home-purple" onclick="changePage('home')"><i class="fa-solid fa-house"></i> Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIGITAL MARKETING -->
+        <div id="digital-marketing" class="page">
+            <div class="new-coming-soon-card">
+                <div class="spider-path-container">
+                    <svg width="100%" height="100%" viewBox="0 0 400 400">
+                        <path class="trail-path" d="M350,300 C380,150 250,50 150,150 S50,350 80,200 S250,100 320,250" />
+                    </svg>
+                    <i class="fa-solid fa-bug moving-spider"></i>
+                </div>
+                <div class="animation-header">
+                    <i class="fa-solid fa-gear gear side-gear left"></i>
+                    <div class="circle-text-wrapper">
+                        <svg viewBox="0 0 100 100" class="rotating-svg">
+                            <path id="circlePathDigital" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text><textPath href="#circlePathDigital" class="path-text">COMING SOON • COMING SOON •</textPath></text>
+                        </svg>
+                        <i class="fa-solid fa-gear gear center-gear"></i>
+                    </div>
+                    <i class="fa-solid fa-gear gear side-gear right"></i>
+                </div>
+                <div class="content">
+                    <p class="main-msg">আমরা এই বিষয়টি নিয়ে কাজ করছি খুব শীঘ্রই আপনাদের জন্য উন্মুক্ত করা হবে।</p>
+                    <p class="sub-msg">আমাদের সাথেই থাকুন...... ❤</p>
+                </div>
+                <div class="buttons">
+                    <button class="btn back-gray" onclick="changePage('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button class="btn home-purple" onclick="changePage('home')"><i class="fa-solid fa-house"></i> Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT WRITING -->
+        <div id="content-writing" class="page">
+            <div class="new-coming-soon-card">
+                <div class="spider-path-container">
+                    <svg width="100%" height="100%" viewBox="0 0 400 400">
+                        <path class="trail-path" d="M350,300 C380,150 250,50 150,150 S50,350 80,200 S250,100 320,250" />
+                    </svg>
+                    <i class="fa-solid fa-bug moving-spider"></i>
+                </div>
+                <div class="animation-header">
+                    <i class="fa-solid fa-gear gear side-gear left"></i>
+                    <div class="circle-text-wrapper">
+                        <svg viewBox="0 0 100 100" class="rotating-svg">
+                            <path id="circlePathContent" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text><textPath href="#circlePathContent" class="path-text">COMING SOON • COMING SOON •</textPath></text>
+                        </svg>
+                        <i class="fa-solid fa-gear gear center-gear"></i>
+                    </div>
+                    <i class="fa-solid fa-gear gear side-gear right"></i>
+                </div>
+                <div class="content">
+                    <p class="main-msg">আমরা এই বিষয়টি নিয়ে কাজ করছি খুব শীঘ্রই আপনাদের জন্য উন্মুক্ত করা হবে।</p>
+                    <p class="sub-msg">আমাদের সাথেই থাকুন...... ❤</p>
+                </div>
+                <div class="buttons">
+                    <button class="btn back-gray" onclick="changePage('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button class="btn home-purple" onclick="changePage('home')"><i class="fa-solid fa-house"></i> Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRAPHIC DESIGN -->
+        <div id="graphic-design" class="page">
+            <div class="new-coming-soon-card">
+                <div class="spider-path-container">
+                    <svg width="100%" height="100%" viewBox="0 0 400 400">
+                        <path class="trail-path" d="M350,300 C380,150 250,50 150,150 S50,350 80,200 S250,100 320,250" />
+                    </svg>
+                    <i class="fa-solid fa-bug moving-spider"></i>
+                </div>
+                <div class="animation-header">
+                    <i class="fa-solid fa-gear gear side-gear left"></i>
+                    <div class="circle-text-wrapper">
+                        <svg viewBox="0 0 100 100" class="rotating-svg">
+                            <path id="circlePathGraphic" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text><textPath href="#circlePathGraphic" class="path-text">COMING SOON • COMING SOON •</textPath></text>
+                        </svg>
+                        <i class="fa-solid fa-gear gear center-gear"></i>
+                    </div>
+                    <i class="fa-solid fa-gear gear side-gear right"></i>
+                </div>
+                <div class="content">
+                    <p class="main-msg">আমরা এই বিষয়টি নিয়ে কাজ করছি খুব শীঘ্রই আপনাদের জন্য উন্মুক্ত করা হবে।</p>
+                    <p class="sub-msg">আমাদের সাথেই থাকুন...... ❤</p>
+                </div>
+                <div class="buttons">
+                    <button class="btn back-gray" onclick="changePage('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button class="btn home-purple" onclick="changePage('home')"><i class="fa-solid fa-house"></i> Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATA ENTRY -->
+        <div id="data-entry" class="page">
+            <div class="new-coming-soon-card">
+                <div class="spider-path-container">
+                    <svg width="100%" height="100%" viewBox="0 0 400 400">
+                        <path class="trail-path" d="M350,300 C380,150 250,50 150,150 S50,350 80,200 S250,100 320,250" />
+                    </svg>
+                    <i class="fa-solid fa-bug moving-spider"></i>
+                </div>
+                <div class="animation-header">
+                    <i class="fa-solid fa-gear gear side-gear left"></i>
+                    <div class="circle-text-wrapper">
+                        <svg viewBox="0 0 100 100" class="rotating-svg">
+                            <path id="circlePathData" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text><textPath href="#circlePathData" class="path-text">COMING SOON • COMING SOON •</textPath></text>
+                        </svg>
+                        <i class="fa-solid fa-gear gear center-gear"></i>
+                    </div>
+                    <i class="fa-solid fa-gear gear side-gear right"></i>
+                </div>
+                <div class="content">
+                    <p class="main-msg">আমরা এই বিষয়টি নিয়ে কাজ করছি খুব শীঘ্রই আপনাদের জন্য উন্মুক্ত করা হবে।</p>
+                    <p class="sub-msg">আমাদের সাথেই থাকুন...... ❤</p>
+                </div>
+                <div class="buttons">
+                    <button class="btn back-gray" onclick="changePage('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button class="btn home-purple" onclick="changePage('home')"><i class="fa-solid fa-house"></i> Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FREE EARN -->
+        <div id="free-earn" class="page">
+            <div class="new-coming-soon-card">
+                <div class="spider-path-container">
+                    <svg width="100%" height="100%" viewBox="0 0 400 400">
+                        <path class="trail-path" d="M350,300 C380,150 250,50 150,150 S50,350 80,200 S250,100 320,250" />
+                    </svg>
+                    <i class="fa-solid fa-bug moving-spider"></i>
+                </div>
+                <div class="animation-header">
+                    <i class="fa-solid fa-gear gear side-gear left"></i>
+                    <div class="circle-text-wrapper">
+                        <svg viewBox="0 0 100 100" class="rotating-svg">
+                            <path id="circlePathFree" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent"/>
+                            <text><textPath href="#circlePathFree" class="path-text">COMING SOON • COMING SOON •</textPath></text>
+                        </svg>
+                        <i class="fa-solid fa-gear gear center-gear"></i>
+                    </div>
+                    <i class="fa-solid fa-gear gear side-gear right"></i>
+                </div>
+                <div class="content">
+                    <p class="main-msg">আমরা এই বিষয়টি নিয়ে কাজ করছি খুব শীঘ্রই আপনাদের জন্য উন্মুক্ত করা হবে।</p>
+                    <p class="sub-msg">আমাদের সাথেই থাকুন...... ❤</p>
+                </div>
+                <div class="buttons">
+                    <button class="btn back-gray" onclick="changePage('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <button class="btn home-purple" onclick="changePage('home')"><i class="fa-solid fa-house"></i> Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GENERAL JOB -->
+        <div id="general-job" class="page">
+            <div class="job-status-card">
+                <div class="status-header blue">
+                    <h3><i class="fas fa-rocket"></i> আপনি এখনো General Level-এ পৌঁছননি</h3>
+                    <p>🔴প্রতিদিন কাজ করে আয় করুন নির্দিষ্ট পরিমাণ টাকা।</p>
+                </div>
+                <div class="job-body">
+                    <p class="promo-text">👉 <b>General Account</b>-এ কাজ করে আপনি প্রতিদিন আয় করতে পারবেন <b>BDT 50-100!</b></p>
+                    <div class="requirements"><p><i class="fas fa-info-circle"></i> সাধারণ কাজগুলো সম্পন্ন করে আপনার প্রোফাইল উন্নত করুন।</p></div>
+                    <button class="btn-job-start">Start General Jobs</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRO JOB -->
+        <div id="pro-job" class="page">
+            <div class="job-status-card">
+                <div class="status-header pro-bg">
+                    <h3><i class="fas fa-rocket"></i> আপনি এখনো Pro Account-এ পৌঁছাননি</h3>
+                    <p>লক্ষ্য পূরণ করলেই প্রো অ্যাক্সেস— তাৎক্ষণিক বোনাস সুবিধা</p>
+                </div>
+                <div class="job-body">
+                    <p class="promo-text">👉 <b>Pro Account</b>-এ কাজ করার সুযোগ পেলেই আপনি প্রতিদিন আয় করতে পারবেন <b>BDT 300!</b></p>
+                    <p class="highlight-text">🎯 Pro Level-এ কাজের মাধ্যমে আপনার ইনকাম হবে আরও দ্রুত, আরও নিশ্চিত। এখনই অ্যাকাউন্ট আপগ্রেড করুন।</p>
+                    <div class="progress-info">
+                        <p><i class="fas fa-angle-double-right"></i> অ্যাকাউন্ট প্রো আপগ্রেড করতে আপনাকে মিনিমাম <b>150 টি জব কমপ্লিট</b> করতে হবে।</p>
+                        <p><i class="fas fa-check-square"></i> 150 টির মধ্যে সর্বনিম্ন <b>100 টি জব Success</b> থাকতে হবে তাহলে প্রো-তে সিপ করতে পারবেন।</p>
+                    </div>
+                    <button class="btn-job-start pro-btn">Upgrade to Pro</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRIME JOB -->
+        <div id="prime-job" class="page">
+            <div class="job-status-card">
+                <div class="status-header prime-bg">
+                    <h3><i class="fas fa-crown"></i> Prime Account সুবিধা</h3>
+                    <p>আনলিমিটেড কাজ এবং সর্বোচ্চ পেমেন্ট গ্যারান্টি</p>
+                </div>
+                <div class="job-body">
+                    <p class="promo-text">👑 <b>Prime Account</b> মেম্বাররা প্রতিদিন আয় করতে পারবেন <b>BDT 1000 টাকা +</b></p>
+                    <div class="requirements"><p><i class="fas fa-star"></i>⭐প্রাইম লেভেলের জন্য আপনাকে প্রো লেভেল সফলভাবে সম্পন্ন করতে হবে।</p></div>
+                    <button class="btn-job-start prime-btn">Unlock Prime Jobs</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TASK JOBS (Microjobs) ===== -->
+        <div id="task-jobs" class="page">
+            <div class="microjob-tabs-container">
+                <!-- Tabs -->
+                <div class="tab-wrapper">
+                    <button class="tab-btn active" data-target="micro-task-jobs">
+                        <svg class="tab-icon" viewBox="0 0 24 24" fill="none">
+                            <line x1="8" y1="6" x2="21" y2="6"/>
+                            <line x1="8" y1="12" x2="21" y2="12"/>
+                            <line x1="8" y1="18" x2="21" y2="18"/>
+                            <line x1="3" y1="6" x2="3.01" y2="6"/>
+                            <line x1="3" y1="12" x2="3.01" y2="12"/>
+                            <line x1="3" y1="18" x2="3.01" y2="18"/>
+                        </svg>
+                        <span class="tab-label font-bold">Task Jobs</span>
+                    </button>
+                    <button class="tab-btn inactive" data-target="micro-google-jobs">
+                        <svg class="tab-icon" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <span class="tab-label">Google Jobs</span>
+                    </button>
+                    <button class="tab-btn inactive" data-target="micro-start-microjobs">
+                        <svg class="tab-icon" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polygon points="10 8 16 12 10 16 10 8"/>
+                        </svg>
+                        <span class="tab-label">Start Microjobs</span>
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="content-wrapper">
+                    
+                    <!-- 1. Task Jobs Content -->
+                    <div id="micro-task-jobs" class="tab-content active-content">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <span class="job-tag tag-purple">SOCIAL MEDIA</span>
+                                <span class="job-price price-green">৳5.50</span>
+                            </div>
+                            <p class="job-title">আমাদের অফিসিয়াল ফেসবুক পেজে লাইক এবং ৫টি গ্রুপে শেয়ার করুন।</p>
+                            <div class="job-divider"></div>
+                            <div class="job-footer">
+                                <div class="progress-container">
+                                    <div class="progress-track"><div class="progress-fill bar-purple" style="width:75%"></div></div>
+                                    <span class="progress-text">75/100 Slots</span>
+                                </div>
+                                <button class="apply-btn btn-purple" onclick="microOpenSubmission('ফেসবুক পেজ লাইক ও শেয়ার টাস্ক', '৳5.50')">Apply Now</button>
+                            </div>
+                        </div>
+
+                        <div class="job-card">
+                            <div class="job-header">
+                                <span class="job-tag tag-blue">YOUTUBE VIDEO</span>
+                                <span class="job-price price-green">৳12.00</span>
+                            </div>
+                            <p class="job-title">ভিডিওটি ৩ মিনিট দেখুন, লাইক দিন এবং একটি পজিটিভ কমেন্ট করুন।</p>
+                            <div class="job-divider"></div>
+                            <div class="job-footer">
+                                <div class="progress-container">
+                                    <div class="progress-track"><div class="progress-fill bar-blue" style="width:40%"></div></div>
+                                    <span class="progress-text">40/100 Slots</span>
+                                </div>
+                                <button class="apply-btn btn-blue" onclick="microOpenSubmission('ইউটিউব ভিডিও দেখা ও কমেন্ট', '৳12.00')">Apply Now</button>
+                            </div>
+                        </div>
+
+                        <button class="history-btn">Job History</button>
+                    </div>
+
+                    <!-- 2. Google Jobs Content -->
+                    <div id="micro-google-jobs" class="tab-content">
+                        <div class="google-card">
+                            <div class="g-card-top">
+                                <div class="g-logo-box">
+                                    <span class="g-text-logo">G</span>
+                                    <span class="g-text-full">Google Jobs</span>
+                                </div>
+                                <span class="g-price">৳20.00</span>
+                            </div>
+                            <div class="google-image-circle"><span class="g-image-circle">📌</span><span style="font-size:13px;color:#1e293b;">Maps Review</span></div>
+                            <p class="g-title">Google Maps Review & Rating</p>
+                            <p class="g-desc">ম্যাপে আমাদের লোকেশনে ৫ স্টার রিভিউ দিয়ে একটি পজিটিভ কমেন্ট করুন। সঠিক তথ্য না দিলে পেমেন্ট বাতিল হতে পারে।</p>
+                            <div class="job-divider"></div>
+                            <div class="job-footer">
+                                <div class="progress-container">
+                                    <div class="progress-track"><div class="progress-fill bar-blue" style="width:50%"></div></div>
+                                    <span class="progress-text">50/100 Slots</span>
+                                </div>
+                                <button class="apply-btn btn-blue" onclick="microOpenSubmission('Google Maps Review', '৳20.00')">Apply Now</button>
+                            </div>
+                        </div>
+
+                        <div class="google-card google-card-extra">
+                            <div class="g-card-top">
+                                <div class="g-logo-box">
+                                    <span class="g-text-logo">G</span>
+                                    <span class="g-text-full">Google Jobs</span>
+                                </div>
+                                <span class="g-price">৳15.00</span>
+                            </div>
+                            <div class="google-image-circle"><span class="g-image-circle">⭐</span><span style="font-size:13px;color:#1e293b;">Play Store</span></div>
+                            <p class="g-title">Google Play Store 5-Star Review</p>
+                            <p class="g-desc">আমাদের অ্যাপটি প্লে স্টোরে ৫ স্টার রেটিং ও ইতিবাচক মন্তব্য দিন।</p>
+                            <div class="job-divider"></div>
+                            <div class="job-footer">
+                                <div class="progress-container">
+                                    <div class="progress-track"><div class="progress-fill bar-blue" style="width:30%"></div></div>
+                                    <span class="progress-text">30/100 Slots</span>
+                                </div>
+                                <button class="apply-btn btn-blue" onclick="microOpenSubmission('Play Store Review', '৳15.00')">Apply Now</button>
+                            </div>
+                        </div>
+
+                        <button class="history-btn">Job History</button>
+                    </div>
+
+                    <!-- 3. Start Microjobs Content -->
+                    <div id="micro-start-microjobs" class="tab-content">
+                        <div class="micro-card">
+                            <div class="micro-left"><span class="outline-text">DONIAPAY</span></div>
+                            <div class="micro-middle"><p class="micro-title">আজকের কাজ সবাই ভাল ভাবে করবেন।</p><button class="details-btn" onclick="microOpenSubmission('DONIAPAY Task 1', '৳2.00')">Details</button></div>
+                            <div class="micro-price-circle">৳2</div>
+                        </div>
+                        <div class="micro-card">
+                            <div class="micro-left"><span class="outline-text">DONIAPAY</span></div>
+                            <div class="micro-middle"><p class="micro-title">আজকের কাজ সবাই ভাল ভাবে করবেন।</p><button class="details-btn" onclick="microOpenSubmission('DONIAPAY Task 2', '৳23.00')">Details</button></div>
+                            <div class="micro-price-circle">৳23</div>
+                        </div>
+                        <button class="history-btn">Job History</button>
+                    </div>
+
+                </div>
+
+                <!-- Task Submission View -->
+                <div id="micro-submission-view" class="submission-container" style="display: none;">
+                    <div class="sub-header">
+                        <button class="back-btn" onclick="microCloseSubmission()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        </button>
+                        <h2>Task Submission</h2>
+                    </div>
+                    <div class="sub-content">
+                        <div class="sub-card">
+                            <p class="sub-label">Selected Task</p>
+                            <div class="sub-task-header"><h3 id="micro-sub-task-title">ইউটিউব ভিডিও দেখা ও কমেন্ট</h3><span class="sub-task-price" id="micro-sub-task-price">৳12.00</span></div>
+                        </div>
+                        <div class="sub-card">
+                            <p class="sub-label">Task Link</p>
+                            <a href="https://example.com/admin-task-link" target="_blank" class="task-link-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                                Complete Task Link
+                            </a>
+                        </div>
+                        <div class="sub-card">
+                            <p class="sub-label">Proof Screenshot</p>
+                            <div class="upload-box" id="micro-upload-trigger">
+                                <input type="file" id="micro-screenshot-upload" accept="image/*" style="display:none;">
+                                <svg viewBox="0 0 24 24" fill="#fcd34d"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                                <p id="micro-file-name-display">Click here to upload your screenshot</p>
+                            </div>
+                        </div>
+                        <div class="sub-card">
+                            <p class="sub-label">Work Proof Details</p>
+                            <textarea placeholder="Enter your username or details here..."></textarea>
+                        </div>
+                        <div class="sub-btn-wrapper"><button class="submit-work-btn">Submit Work</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ===== Task Jobs Page End ===== -->
+
+    </main>
+
+    <!-- ===== ACCOUNT VERIFICATION MODAL ===== -->
+    <div id="verifyModal" class="modal">
+        <div class="modal-content">
+            <h3>অ্যাকাউন্ট ভেরিফিকেশন প্যানেল</h3>
+            <div class="notice-box"><i class="fas fa-shield-halved"></i> স্ট্যাটাস: আন-ভেরিফাইড (Unverified)</div>
+            <p class="verify-desc">বিকাশ, নগদ বা রকেট ওয়ালেটের মাধ্যমে নির্ধারিত ফি পেমেন্ট করে আপনার অ্যাকাউন্টটি আজীবনের জন্য ভেরিফাইড করুন।</p>
+            
+            <div class="method-list">
+                <div class="method-card" onclick="selectVerifyMethod(this, 'Bkash')">
+                    <img src="https://www.logo.wine/a/logo/BKash/BKash-Icon-Logo.wine.svg" alt="bkash">
+                    <span>Bkash</span>
+                </div>
+                <div class="method-card" onclick="selectVerifyMethod(this, 'Nagad')">
+                    <img src="https://www.logo.wine/a/logo/Nagad/Nagad-Vertical-Logo.wine.svg" alt="nagad">
+                    <span>Nagad</span>
+                </div>
+                <div class="method-card" onclick="selectVerifyMethod(this, 'Rocket')">
+                    <i class="fas fa-wallet" style="font-size: 24px; color: #8e24aa; margin-bottom: 5px;"></i>
+                    <span>Rocket</span>
+                </div>
+            </div>
+            
+            <label>আপনার পেমেন্ট নম্বর (Sender Number)</label>
+            <input type="text" class="input-field" placeholder="01XXXXXXXXX">
+            <label>TrxID (ট্রানজেকশন আইডি)</label>
+            <input type="text" class="input-field" placeholder="Enter Transaction ID">
+            
+            <button class="confirm-btn" onclick="submitVerifyRequest()">ভেরিফিকেশন সাবমিট করুন</button>
+            <button class="close-btn" onclick="closeVerifyModal()">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav class="bottom-nav">
+        <a href="#home" class="nav-link active" data-page="home"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="#earning" class="nav-link" data-page="earning"><i class="fas fa-coins"></i><span>Learn & Earn</span></a>
+        <a href="#shop" class="nav-link" data-page="shop"><i class="fas fa-shopping-cart"></i><span>Shop</span></a>
+        <a href="#team" class="nav-link" data-page="team"><i class="fas fa-users"></i><span>My Team</span></a>
+        <a href="#profile" class="nav-link" data-page="profile"><i class="fas fa-user"></i><span>Profile</span></a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
